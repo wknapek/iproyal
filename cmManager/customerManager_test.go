@@ -53,7 +53,7 @@ func TestAllowanceIsEnforced(t *testing.T) {
 		t.Fatalf("CreateCustomer: %v", err)
 	}
 
-	for i := uint(0); i < MaxRequests; i++ {
+	for i := range uint(MaxRequests) {
 		_, rem, err := cm.Acquire(c.ID)
 		if err != nil {
 			t.Fatalf("request %d rejected (%v), allowance should still have room", i+1, err)
